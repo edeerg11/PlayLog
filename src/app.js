@@ -5,6 +5,7 @@ import authRoutes from "./routes/auth.routes.js";
 import errorHandler from "./middlewares/errorHandler.js";
 import userRoutes from "./routes/user.routes.js";
 import gameRoutes from "./routes/game.routes.js";
+import reviewRoutes from "./routes/review.routes.js";
 
 const app = express();
 
@@ -12,7 +13,6 @@ const app = express();
 app.use(cors());
 app.use(morgan("dev"));
 app.use(express.json());
-app.use("/api/users", userRoutes);
 
 // ── Rutas ────────────────────────────────────────────
 app.get("/api/health", (req, res) => {
@@ -21,7 +21,7 @@ app.get("/api/health", (req, res) => {
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/games", gameRoutes);
-
+app.use("/api/reviews", reviewRoutes);
 // ── Ruta no encontrada ───────────────────────────────
 app.use((req, res, next) => {
   const error = new Error(`Ruta no encontrada: ${req.method} ${req.url}`);
