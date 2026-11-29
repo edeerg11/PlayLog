@@ -11,5 +11,8 @@
   },
   "jest": {
     "testEnvironment": "node"
+  },
+  "devDependencies": {
+    "jest": "^30.5.2"
   }
 }
